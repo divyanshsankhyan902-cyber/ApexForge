@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexForge - Presentation Writing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+  <!-- Navbar -->
+  <nav class="bg-gray-800 shadow-md p-4 flex justify-between items-center">
+    <h1 class="text-xl font-bold text-white">ApexForge</h1>
+    <div class="space-x-4">
+      <a href="#builder" class="hover:text-gray-400">Build</a>
+      <a href="#contact" class="hover:text-gray-400">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="text-center py-20 bg-gray-800">
+    <h2 class="text-4xl font-bold mb-4 text-white">Premium Presentation Writing</h2>
+    <p class="mb-6 text-gray-400">Select your category and calculate your order instantly.</p>
+  </section>
+
+  <!-- Builder Section -->
+  <section id="builder" class="py-16 text-center">
+    <h3 class="text-3xl font-bold mb-10 text-white">Create Your Order</h3>
+
+    <!-- Category Select -->
+    <select id="category" class="bg-gray-800 text-white p-3 rounded-lg mb-6">
+      <option value="20">School Work - ₹20/slide</option>
+      <option value="30">College Work - ₹30/slide</option>
+      <option value="50">Professional Work - ₹50/slide</option>
+    </select>
+
+    <!-- Slides Input -->
+    <div class="mb-4">
+      <input type="number" id="slides" placeholder="Enter number of slides" class="p-2 rounded bg-gray-800 text-white">
+    </div>
+
+    <!-- Extra Option -->
+    <label class="flex items-center justify-center gap-2 mb-6">
+      <input type="checkbox" id="extra" class="accent-gray-500">
+      Add graphs / pie charts / images (+₹5 per slide)
+    </label>
+
+    <!-- Button -->
+    <button onclick="calculate()" class="bg-gray-700 hover:bg-gray-600 text-white px-6 py-2 rounded-full">Calculate Price</button>
+
+    <!-- Result -->
+    <h4 id="result" class="mt-6 text-xl font-bold"></h4>
+  </section>
+
+  <!-- Script -->
+  <script>
+    function calculate() {
+      let price = parseInt(document.getElementById('category').value);
+      let slides = parseInt(document.getElementById('slides').value);
+      let extra = document.getElementById('extra').checked;
+
+      if (!slides || slides <= 0) {
+        document.getElementById('result').innerText = 'Please enter a valid number of slides';
+        return;
+      }
+
+      let total = slides * price;
+      if (extra) total += slides * 5;
+
+      document.getElementById('result').innerText = 'Total Price: ₹' + total;
+    }
+
+    function sendWhatsApp() {
+      let categorySelect = document.getElementById('category');
+      let categoryText = categorySelect.options[categorySelect.selectedIndex].text;
+      let slides = document.getElementById('slides').value;
+      let extra = document.getElementById('extra').checked ? 'Yes (+₹5/slide)' : 'No';
+      let result = document.getElementById('result').innerText || '';
+
+      if (!slides || slides <= 0) {
+        alert('Please enter slides and calculate price first');
+        return;
+      }
+
+      let message = `Hello ApexForge!%0A%0AI want to place an order:%0A- Category: ${categoryText}%0A- Slides: ${slides}%0A- Extra (graphs/images): ${extra}%0A- ${result}`;
+
+      let phone = '919876543210';
+      let url = `https://wa.me/${phone}?text=${message}`;
+
+      window.open(url, '_blank');
+    }
+  </script>
+
+  <!-- Contact -->
+  <section id="contact" class="py-16 text-center">
+    <h3 class="text-3xl font-bold mb-6 text-white">Contact</h3>
+    <p class="mb-2 text-gray-400">Email: apexforge@email.com</p>
+    <p class="mb-6 text-gray-400">WhatsApp: +91 9876543210</p>
+    <button onclick="sendWhatsApp()" class="bg-green-600 hover:bg-green-500 text-white px-6 py-2 rounded-full">Place Order on WhatsApp</button>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-center p-4 text-gray-400">
+    <p>© 2026 ApexForge. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
